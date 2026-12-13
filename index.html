@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Image Viewer</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- DICOM viewer libraries -->
+    <script src="https://unpkg.com/cornerstone-core@2.6.1/dist/cornerstone.min.js"></script>
+    <script src="https://unpkg.com/dicom-parser@1.8.21/dist/dicomParser.min.js"></script>
+    <script src="https://unpkg.com/cornerstone-wado-image-loader@2.4.4/dist/cornerstoneWADOImageLoader.min.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <header class="navbar">
+        <div class="menu">File &nbsp; Edit &nbsp; Images &nbsp; Help</div>
+        <h2>MEDICAL IMAGE VIEWER</h2>
+        <div class="memory">Memory</div>
+    </header>
+
+    <div class="tabs">
+        <button class="tab active" data-type="MRI">MRI SCAN</button>
+        <button class="tab" data-type="CT">CT SCAN</button>
+    </div>
+
+    <main class="main-container">
+
+        <!-- LEFT PANEL -->
+        <aside class="left-panel">
+
+            <h3>Upload Medical Scan</h3>
+
+            <div class="upload-buttons">
+                <label class="upload-btn">
+                    + Upload MRI
+                    <input type="file" id="mriInput"
+                           accept="image/*,.dcm,application/dicom">
+                </label>
+
+                <label class="upload-btn">
+                    + Upload CT
+                    <input type="file" id="ctInput"
+                           accept="image/*,.dcm,application/dicom">
+                </label>
+            </div>
+
+            <div class="preview-box">
+                <div id="smallPreview" class="small-preview">
+                    <span>🩻</span>
+                    <p>No image selected</p>
+                </div>
+            </div>
+
+            <p class="file-info" id="fileInfo">
+                Select an MRI or CT scan.
+            </p>
+
+            <h3>Patient Data</h3>
+
+            <div class="patient-data">
+                <label>Patient Name</label>
+                <input type="text" id="patientName"
+                       placeholder="Enter patient name">
+
+                <label>Patient ID</label>
+                <input type="text" id="patientId"
+                       placeholder="Enter patient ID">
+
+                <label>Age</label>
+                <input type="number" id="patientAge"
+                       placeholder="Enter age">
+
+                <label>Gender</label>
+                <select id="patientGender">
+                    <option value="">Select Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Scan Type</label>
+                <input type="text" id="scanType" value="MRI" readonly>
+            </div>
+
+        </aside>
+
+        <!-- CENTER IMAGE VIEWER -->
+        <section class="viewer-panel">
+
+            <div class="viewer-header">
+                <h3 id="viewerTitle">MRI Scan Output</h3>
+                <span id="status">Waiting for image...</span>
+            </div>
+
+            <div class="viewer-toolbar">
+                <button id="zoomIn" title="Zoom In">＋</button>
+                <button id="zoomOut" title="Zoom Out">－</button>
+                <button id="rotate" title="Rotate">⟳</button>
+                <button id="reset" title="Reset">↺</button>
+                <button id="download" title="Download">↓</button>
+            </div>
+
+            <div id="imageViewer" class="image-viewer">
+                <div id="emptyMessage">
+                    <div class="scan-icon">🩻</div>
+                    <h3>Medical Image Viewer</h3>
+                    <p>Upload MRI or CT scan to view image</p>
+                </div>
+            </div>
+
+            <div class="viewer-footer">
+                <span id="imageDimensions">Image dimensions: --</span>
+                <span id="zoomValue">Zoom: 100%</span>
+            </div>
+
+        </section>
+
+        <!-- RIGHT PANEL -->
+        <aside class="right-panel">
+
+            <h3>Scan History</h3>
+
+            <div id="thumbnailList" class="thumbnail-list">
+                <p class="no-history">No scans uploaded</p>
+            </div>
+
+            <h3>Scan Information</h3>
+
+            <div class="scan-information">
+                <p>Type: <span id="infoType">--</span></p>
+                <p>File: <span id="infoFile">--</span></p>
+                <p>Format: <span id="infoFormat">--</span></p>
+            </div>
+
+            <h3>Model Prediction</h3>
+
+            <div class="scan-information" id="predictionPanel">
+                <button id="analyzeBtn" type="button" style="width:100%;padding:8px;margin-bottom:8px;cursor:pointer;">
+                    Run AI Prediction
+                </button>
+                <p>Status: <span id="predictionStatus">Upload a JPG/PNG scan</span></p>
+                <p>Result: <span id="predictedClass">--</span></p>
+                <p>Confidence: <span id="predictionConfidence">--</span></p>
+                <div id="probabilitiesList" style="font-size:0.85em;margin-top:6px;"></div>
+                <p id="predictionDisclaimer" style="font-size:0.75em;opacity:0.8;margin-top:8px;"></p>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <footer>
+        Medical Image Viewer | MRI & CT Scan Upload System
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
